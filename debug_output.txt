@@ -1,0 +1,20 @@
+Test: With all fields (detailed)
+Status Code: 201
+Status Code == 201: True
+
+Body type: <class 'str'>
+Body length: 263
+
+Full Body:
+{"id": "1", "title": "Iam Alejandro Fern\u00e1ndez", "subtitle": "Desarrollador Web, Mobile y Cloud", "content": "Desarrollador con experiencia en AWS...", "image_url": "https://example.com/photo.jpg", "buttons": [{"text": "Ver proyectos", "link": "/proyectos"}]}
+
+Checking for 'Iam Alejandro Fernández':
+  In body: False
+  Encoded check: True
+
+Body as bytes: b'{"id": "1", "title": "Iam Alejandro Fern\\u00e1ndez", "subtitle": "Desarrollador Web, Mobile y Cloud", "content": "Desarrollador con experiencia en AWS...", "image_url": "https://example.com/photo.jpg"'
+
+Parsed JSON:
+  Type: <class 'dict'>
+  Keys: ['id', 'title', 'subtitle', 'content', 'image_url', 'buttons']
+  Title: Iam Alejandro Fernández
