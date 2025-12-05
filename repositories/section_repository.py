@@ -5,7 +5,7 @@ from botocore.exceptions import ClientError
 class SectionRepository:
     def __init__(self):
         self.dynamodb = boto3.resource('dynamodb')
-        self.table_name = os.environ.get('SECTIONS_TABLE', 'PortfolioSections')
+        self.table_name = os.environ.get('SECTIONS_TABLE', 'sections')
         self.table = self.dynamodb.Table(self.table_name)
 
     def create_section(self, section_data):
