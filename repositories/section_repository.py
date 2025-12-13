@@ -10,7 +10,9 @@ class SectionRepository:
 
     def create_section(self, section_data):
         try:
+            print(f"SAVING TO TABLE {self.table_name}: {section_data}")
             self.table.put_item(Item=section_data)
+            print("SAVE SUCCESSFUL")
             return section_data
         except ClientError as e:
             print(f"Error creating section: {e}")

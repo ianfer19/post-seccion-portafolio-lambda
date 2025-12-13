@@ -7,8 +7,14 @@ class SectionService:
         self.repository = SectionRepository()
 
     def create_section(self, data):
+        print("SERVICE RECEIVED DATA:", data)
         if not data or 'title' not in data:
+            print("VALIDATION ERROR: Title is required")
             return bad_request("Title is required")
+        
+        if 'section' not in data:
+            print("VALIDATION ERROR: Section is required")
+            return bad_request("Section is required")
         
         # Generate ID if not present
         if 'id' not in data:
@@ -18,4 +24,5 @@ class SectionService:
             new_section = self.repository.create_section(data)
             return created(new_section)
         except Exception as e:
+            print("SERVICE ERROR:", str(e))
             return server_error(str(e))
