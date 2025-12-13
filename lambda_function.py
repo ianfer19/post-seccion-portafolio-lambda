@@ -8,6 +8,11 @@ def lambda_handler(event, context):
     try:
         print("EVENT RECEIVED:", json.dumps(event))
         http_method = event.get('httpMethod')
+        # Support for API Gateway HTTP API (v2)
+        if not http_method and 'requestContext' in event:
+            http = event['requestContext'].get('http')
+            if http:
+                http_method = http.get('method')
         
         if http_method == 'POST':
             service = SectionService()
