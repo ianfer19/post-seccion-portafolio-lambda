@@ -17,8 +17,8 @@ class SectionService:
             print("VALIDATION ERROR: Section is required")
             return bad_request("Section is required")
         
-        # Generate ID if not present
-        if 'id' not in data:
+        # Generate ID if not present or empty
+        if 'id' not in data or not data['id']:
             data['id'] = str(uuid.uuid4())
             print(f"SERVICE: Generated new ID: {data['id']}")
         else:
