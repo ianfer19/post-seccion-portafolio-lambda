@@ -3,6 +3,8 @@ from services.section_service import SectionService
 from utils.http_responses import bad_request, server_error
 
 def lambda_handler(event, context):
+    print("--- LAMBDA HANDLER STARTED ---")
+    print(f"Context: {context}")
     try:
         print("EVENT RECEIVED:", json.dumps(event))
         http_method = event.get('httpMethod')
@@ -11,8 +13,12 @@ def lambda_handler(event, context):
             service = SectionService()
             body = json.loads(event.get('body', '{}'))
             print("BODY PARSED:", body)
-            return service.create_section(body)
+            print(f"BODY TYPE: {type(body)}")
+            response = service.create_section(body)
+            print("SERVICE RESPONSE:", response)
+            return response
         else:
+            print(f"METHOD NOT SUPPORTED: {http_method}")
             return bad_request(f"Unsupported method: {http_method}")
 
     except Exception as e:

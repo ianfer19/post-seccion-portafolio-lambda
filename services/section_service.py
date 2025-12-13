@@ -7,6 +7,7 @@ class SectionService:
         self.repository = SectionRepository()
 
     def create_section(self, data):
+        print(f"SERVICE: create_section called with data type: {type(data)}")
         print("SERVICE RECEIVED DATA:", data)
         if not data or 'title' not in data:
             print("VALIDATION ERROR: Title is required")
@@ -19,9 +20,14 @@ class SectionService:
         # Generate ID if not present
         if 'id' not in data:
             data['id'] = str(uuid.uuid4())
+            print(f"SERVICE: Generated new ID: {data['id']}")
+        else:
+            print(f"SERVICE: ID already present: {data['id']}")
             
         try:
+            print("SERVICE: Calling repository...")
             new_section = self.repository.create_section(data)
+            print("SERVICE: Repository returned:", new_section)
             return created(new_section)
         except Exception as e:
             print("SERVICE ERROR:", str(e))
